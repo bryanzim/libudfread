@@ -500,7 +500,7 @@ uint32_t udf_read_file_blocks(struct udf_fs *fs, const struct file_entry *fe,
 
         if (!lba) {
             /* unallocated/unwritten block or EOF */
-            uint32_t file_blocks = (fe->length + UDF_BLOCK_SIZE - 1) / UDF_BLOCK_SIZE;
+            uint32_t file_blocks = (uint32_t)((fe->length + UDF_BLOCK_SIZE - 1) / UDF_BLOCK_SIZE);
             if (file_block + i < file_blocks) {
                 udf_trace("zero-fill unallocated / unwritten block %u\n", file_block + i);
                 memset(block, 0, UDF_BLOCK_SIZE);
