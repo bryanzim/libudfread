@@ -36,7 +36,7 @@ typedef const udf_log udf_lc;
 
 #define udf_log_msg(lc,lvl,head,...)              \
   do {                                            \
-    const udf_lc *_lc = (lc);                     \
+    udf_lc *_lc = (lc);                           \
     if (_lc && _lc->level >= (lvl))               \
       _lc->logger(_lc->ctx, head __VA_ARGS__);    \
   } while (0)

@@ -1,0 +1,9 @@
+#ifndef LIBUDFREAD_CONFIG_H_
+#define LIBUDFREAD_CONFIG_H_
+
+#cmakedefine HAVE_UNISTD_H 1
+#cmakedefine HAVE_FCNTL_H 1
+#cmakedefine HAVE_PTHREAD_H 1
+#define HAVE_UDFREAD_VERSION_H 1
+
+#endif /* LIBUDFREAD_CONFIG_H_ */
