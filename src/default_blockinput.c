@@ -81,7 +81,7 @@ static ssize_t pread(int fd, void *buf, size_t count, off_t offset)
     memset(&ov, 0, sizeof(ov));
     ov.Offset     = (DWORD)offset;
     ov.OffsetHigh = (offset >> 32);
-    if (!ReadFile(handle, buf, count, &got, &ov)) {
+    if (!ReadFile(handle, buf, (DWORD)count, &got, &ov)) {
         return -1;
     }
     return got;
@@ -125,7 +125,11 @@ static int _def_close(udfread_block_input *p_gen)
 
     if (p) {
         if (p->fd >= 0) {
+#ifdef _MSC_VER
+            result = _close(p->fd);
+#else
             result = close(p->fd);
+#endif
         }
         free(p);
     }
@@ -182,14 +186,14 @@ static int _def_read(udfread_block_input *p_gen, uint32_t lba, void *buf, uint32
                 continue;
             }
             if (got < UDF_BLOCK_SIZE) {
-                return ret;
+                return (int)ret;
             }
             break;
         }
         got += (size_t)ret;
     }
 
-    return got / UDF_BLOCK_SIZE;
+    return (int)(got / UDF_BLOCK_SIZE);
 }
 
 #ifdef _WIN32

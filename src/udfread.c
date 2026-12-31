@@ -748,7 +748,7 @@ static ssize_t _read(UDFFILE *p, void *buf, size_t bytes)
 
     /* read full block(s) ? */
     if (bytes >= UDF_BLOCK_SIZE) {
-        uint32_t num_blocks = bytes / UDF_BLOCK_SIZE;
+        uint32_t num_blocks = (uint32_t)(bytes / UDF_BLOCK_SIZE);
         num_blocks = udf_read_file_blocks(&p->udf->fs, p->fe, buf, file_block, num_blocks, 0);
         if (num_blocks < 1) {
             return -1;
