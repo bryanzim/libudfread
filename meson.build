@@ -4,7 +4,7 @@
 project('libudfread', 'c',
 	  version: '1.3.0',
 	  default_options: ['buildtype=debugoptimized',
-                      'c_std=c99',
+                      'c_std=c23',
                       'default_library=both',
                       'optimization=3',
                       'warning_level=3'],
